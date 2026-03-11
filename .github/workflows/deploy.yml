@@ -29,7 +29,7 @@ jobs:
           ssh-keyscan -H 165.22.53.200 >> ~/.ssh/known_hosts
 
       - name: Build project
-        run: npm run build
+        run: npm run build -- --mode production
 
       - name: Verify dist output
         run: |

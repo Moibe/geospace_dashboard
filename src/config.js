@@ -1,4 +1,7 @@
-export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL
+export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'https://api.geoservices.space'
+
+console.log('🔧 API_BASE_URL:', API_BASE_URL)
+console.log('🌍 NODE_ENV:', import.meta.env.MODE)
 
 export const ENDPOINTS = {
   root:    `${API_BASE_URL}/`,
