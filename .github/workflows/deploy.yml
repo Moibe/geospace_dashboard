@@ -1,0 +1,55 @@
+name: Deploy Dashboard to Production
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Setup SSH
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_rsa
+          chmod 600 ~/.ssh/id_rsa
+          ssh-keyscan -H 165.22.53.200 >> ~/.ssh/known_hosts
+
+      - name: Build project
+        run: npm run build
+
+      - name: Verify dist output
+        run: |
+          echo "Contenido de dist/:"
+          ls -la dist/
+          echo "--- Verificando robots.txt ---"
+          cat dist/robots.txt
+
+      - name: Deploy to server
+        run: |
+          rsync -av --delete dist/ root@165.22.53.200:/root/code/geospace_dashboard/dist/
+
+      - name: Verify deployment
+        run: |
+          ssh root@165.22.53.200 "ls -la /root/code/geospace_dashboard/dist/ | head -10"
+
+      - name: Deployment summary
+        if: success()
+        run: echo "🚀 Deploy de GeoSpace Dashboard a 165.22.53.200 completado exitosamente"
+
+      - name: Notify deployment failure
+        if: failure()
+        run: echo "❌ El deploy falló. Revisa los logs arriba."
