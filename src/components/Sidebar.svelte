@@ -6,6 +6,7 @@
   export let currentTheme = 'dark'
 
   const items = [
+    { id: 'recent',  label: 'Recientes',      icon: '🕐' },
     { id: 'country', label: 'Por País',      icon: '🌍' },
     { id: 'type',    label: 'Por Tipo',       icon: '📊' },
     { id: 'time',    label: 'Tiempos',        icon: '⏱️' },

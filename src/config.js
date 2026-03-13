@@ -6,6 +6,7 @@ console.log('🌍 NODE_ENV:', import.meta.env.MODE)
 export const ENDPOINTS = {
   root:    `${API_BASE_URL}/`,
   refresh: `${API_BASE_URL}/api/reports/refresh`,
+  recent:  `${API_BASE_URL}/api/reports/recent`,
   country: `${API_BASE_URL}/api/reports/country`,
   type:    `${API_BASE_URL}/api/reports/type`,
   time:    `${API_BASE_URL}/api/reports/time`,

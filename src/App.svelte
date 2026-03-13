@@ -1,6 +1,7 @@
 <script>
   import { theme, toggleTheme } from './theme.js'
   import Sidebar from './components/Sidebar.svelte'
+  import ReportRecent from './pages/ReportRecent.svelte'
   import ReportCountry from './pages/ReportCountry.svelte'
   import ReportType from './pages/ReportType.svelte'
   import ReportTime from './pages/ReportTime.svelte'
@@ -8,14 +9,16 @@
   import ReportTraffic from './pages/ReportTraffic.svelte'
   import Ask from './pages/Ask.svelte'
 
-  let activePage = 'country'
+  let activePage = 'recent'
 </script>
 
 <div class="shell" class:light={$theme === 'light'}>
   <Sidebar bind:active={activePage} onToggleTheme={toggleTheme} currentTheme={$theme} />
 
   <main>
-    {#if activePage === 'country'}
+    {#if activePage === 'recent'}
+      <ReportRecent />
+    {:else if activePage === 'country'}
       <ReportCountry />
     {:else if activePage === 'type'}
       <ReportType />
