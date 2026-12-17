@@ -28,7 +28,7 @@ jobs:
           mkdir -p ~/.ssh
           echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_rsa
           chmod 600 ~/.ssh/id_rsa
-          ssh-keyscan -H 165.22.53.200 >> ~/.ssh/known_hosts
+          ssh-keyscan -H 129.212.154.247 >> ~/.ssh/known_hosts
 
       - name: Build project
         run: npm run build -- --mode production
@@ -42,15 +42,15 @@ jobs:
 
       - name: Deploy to server
         run: |
-          rsync -av --delete dist/ root@165.22.53.200:/root/code/geospace_dashboard/dist/
+          rsync -av --delete dist/ root@129.212.154.247:/root/code/geospace_dashboard/dist/
 
       - name: Verify deployment
         run: |
-          ssh root@165.22.53.200 "ls -la /root/code/geospace_dashboard/dist/ | head -10"
+          ssh root@129.212.154.247 "ls -la /root/code/geospace_dashboard/dist/ | head -10"
 
       - name: Deployment summary
         if: success()
-        run: echo "🚀 Deploy de GeoSpace Dashboard a 165.22.53.200 completado exitosamente"
+        run: echo "🚀 Deploy de GeoSpace Dashboard a 129.212.154.247 completado exitosamente"
 
       - name: Notify deployment failure
         if: failure()
